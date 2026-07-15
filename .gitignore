@@ -1,0 +1,43 @@
+# Gradle and Android Studio
+.gradle/
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Local machine configuration
+local.properties
+gradle.properties.local
+*.local
+
+# Build output
+build/
+*/build/
+captures/
+.externalNativeBuild/
+.cxx/
+.kotlin/
+
+# Release artifacts and signing material
+*.apk
+*.aab
+*.ap_
+*.keystore
+*.jks
+*.p12
+*.pem
+*.der
+keystore.properties
+signing.properties
+play-account.json
+service-account.json
+google-services.json
+
+# Logs, temporary files, and OS metadata
+*.log
+*.tmp
+*.temp
+*.swp
+*.swo
+Thumbs.db
+.DS_Store

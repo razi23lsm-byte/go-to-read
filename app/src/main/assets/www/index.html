@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Go To Read</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styleszz.css" />
+  <link rel="stylesheet" href="subscribe.css" />
+  <link rel="stylesheet" href="global.css" />
+  <link rel="stylesheet" href="books.css" />
+  <link rel="stylesheet" href="playlist.css" />
+  <link rel="stylesheet" href="refresh.controller.css">
+  <link rel="stylesheet" href="home.recommendations.css" />
+  <link rel="stylesheet" href="hadiah.css" />
+  <link rel="stylesheet" href="books.premium.lock.css" />
+
+</head>
+<body>
+  <div class="app-shell">
+    <section id="homeScreen" class="screen active">
+      <div class="hero-home">
+        <div class="top-home-bar">
+          <button class="ghost-btn live-mini-btn" id="openDailyRewardBtn" type="button">🎁 Hadiah</button>
+                    <div>
+            <div class="brand-pill">Go To Read</div>
+             </div>
+          <button class="ghost-btn settings-trigger" id="openSettingsBtn" type="button" aria-label="Buka pengaturan">⚙️</button>
+        </div>
+
+        <div class="home-content">
+          <div class="wallet-card coin-card home-compact-coin-card">
+            <span>Jumlah Koin</span>
+            <div class="coin-row">
+              <div class="coin-display">
+                <span class="coin-icon">🪙</span>
+               <strong id="coinCount">0</strong>
+              </div>
+              <button class="primary-btn coin-add-btn" id="openSpinBtn" type="button">+</button>
+              <button class="subscription-btn" id="openSubscribeBtn" type="button">Premium</button>
+            </div>
+            <small>Tekan tombol + untuk spin koin</small>
+          </div>
+
+          <section class="home-hook-section" id="homeHookSection">
+            <div class="home-hook-head">
+              <h4>Mulai baca gratis sekarang!</h4>
+              <button class="home-hook-link-all" id="seeAllHooksBtn" type="button">Lihat Semua</button>
+            </div>
+
+            <div class="home-hook-scroll" id="homeHookTrack"></div>
+            <div class="home-hook-empty" id="homeHookEmpty">Memuat rekomendasi bacaan...</div>
+          </section>
+          
+       <section class="home-hook-section" id="homeNewsHookSection">
+  <div class="home-hook-head">
+    <h4>Berita Harian Terbaru</h4>
+    <button class="home-hook-link-all" id="seeAllNewsHooksBtn" type="button">Lihat Semua</button>
+  </div>
+
+  <div class="home-hook-scroll" id="homeNewsHookTrack"></div>
+  <div class="home-hook-empty" id="homeNewsHookEmpty">Memuat berita terbaru...</div>
+</section>
+          
+          <section class="home-hook-section" id="homePremiumHookSection">
+  <div class="home-hook-head">
+    <h4>Buku Premium Terbaru</h4>
+  </div>
+
+  <div class="home-hook-scroll" id="homePremiumHookTrack"></div>
+  <div class="home-hook-empty" id="homePremiumHookEmpty">Memuat buku premium terbaru...</div>
+</section>
+          
+         <div class="banner-slider" id="bannerSlider">
+  <div class="banner-track" id="bannerTrack">
+    <div class="banner-slide active">
+      <button class="admin-banner" type="button" data-wa-banner="true">
+        <img
+          src="Gambar/Pendaftaran.Banner.png"
+          alt="Hubungi Admin"
+          class="admin-banner-image"
+          loading="lazy"
+          decoding="async"
+        >
+        <div class="admin-banner-overlay">
+          <span>Hubungi Admin</span>
+        </div>
+      </button>
+    </div>
+
+    <div class="banner-slide">
+      <button class="admin-banner" type="button" data-wa-banner="true">
+        <img
+          src="Gambar/Aplikasi.png"
+          alt="Hubungi Admin"
+          class="admin-banner-image"
+          loading="lazy"
+          decoding="async"
+        >
+        <div class="admin-banner-overlay">
+          <span>Hubungi Admin</span>
+        </div>
+      </button>
+    </div>
+
+    <div class="banner-slide">
+      <button class="admin-banner" type="button" data-wa-banner="true">
+        <img
+          src="Gambar/Ngaji.png"
+          alt="Hubungi Admin"
+          class="admin-banner-image"
+          loading="lazy"
+          decoding="async"
+        >
+        <div class="admin-banner-overlay">
+          <span>Hubungi Admin</span>
+        </div>
+      </button>
+    </div>
+  </div>
+
+  <div class="banner-dots" id="bannerDots"></div>
+</div>
+
+          <div class="content-card books-card">
+  <h4>Pilih buku yang akan kamu baca</h4>
+  
+  <div class="book-service-grid">
+
+    <button class="book-service-item" type="button" data-category="sejarah">
+      <div class="book-service-icon">
+        <img src="Gambar/kitab.png" alt="Sejarah">
+      </div>
+      <span>Sejarah</span>
+    </button>
+
+    <button class="book-service-item" type="button" data-category="kisah-cerita">
+      <div class="book-service-icon">
+        <img src="Gambar/kitab.png" alt="Kisah & Cerita">
+      </div>
+      <span>Kisah & Cerita</span>
+    </button>
+
+    <button class="book-service-item" type="button" data-category="agama-spiritual">
+      <div class="book-service-icon">
+        <img src="Gambar/kitab.png" alt="Agama & Spiritual">
+      </div>
+      <span>Agama & Spiritual</span>
+    </button>
+
+    <button class="book-service-item" type="button" data-category="akhir-zaman">
+      <div class="book-service-icon">
+        <img src="Gambar/kitab.png" alt="Akhir Zaman">
+      </div>
+      <span>Akhir Zaman</span>
+    </button>
+
+    <button class="book-service-item" type="button" data-category="alam-akhirat">
+      <div class="book-service-icon">
+        <img src="Gambar/kitab.png" alt="Alam Akhirat">
+      </div>
+      <span>Alam Akhirat</span>
+    </button>
+
+    <button class="book-service-item" type="button" data-category="motivasi">
+      <div class="book-service-icon">
+        <img src="Gambar/kitab.png" alt="Motivasi & Pengembangan Diri">
+      </div>
+      <span>Motivasi</span>
+    </button>
+
+    <button class="book-service-item" type="button" data-category="ilmu-pengetahuan">
+      <div class="book-service-icon">
+        <img src="Gambar/kitab.png" alt="Ilmu & Pengetahuan">
+      </div>
+      <span>Ilmu & Pengetahuan</span>
+    </button>
+
+    <button class="book-service-item" type="button" data-category="kehidupan-sosial">
+      <div class="book-service-icon">
+        <img src="Gambar/kitab.png" alt="Kehidupan & Sosial">
+      </div>
+      <span>Kehidupan & Sosial</span>
+    </button>
+
+    <button class="book-service-item" type="button" data-category="terjemahan-kitab">
+      <div class="book-service-icon">
+        <img src="Gambar/kitab.png" alt="Terjemahan Kitab">
+      </div>
+      <span>Terjemahan Kitab</span>
+    </button>
+
+  </div>
+</div>
+
+      <nav class="bottom-nav home-nav">
+        <button class="nav-item active" id="navHomeBtn" type="button">
+          <span>⌂</span><small>Beranda</small>
+        </button>
+
+        <button class="nav-item" id="navGlobalBtn" type="button">
+          <span>🌐</span><small>Global</small>
+        </button>
+
+        <button class="nav-item" id="navNewsBtn" type="button">
+          <span>📰</span><small>Berita Harian</small>
+        </button>
+      </nav>
+    </section>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/12.11.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore-compat.js"></script>
+
+<script>
+  const firebaseConfig = window.GO_TO_READ_FIREBASE_CONFIG || null;
+
+  if (firebaseConfig) {
+    firebase.initializeApp(firebaseConfig);
+    window.db = firebase.firestore();
+
+    firebase.firestore().enablePersistence()
+      .catch(function(error) {
+        console.warn('Firestore persistence gagal diaktifkan:', error);
+      });
+  } else {
+    console.warn('Firebase config is not included in the public portfolio source.');
+  }
+</script>
+  
+  <script src="storage.js"></script>
+  <script src="navbar.bawah/subscription.guard.js"></script>
+  <script src="navbar.bawah/daily.reward.js"></script>
+  <script src="navbar.bawah/home.js"></script>
+  <script src="navbar.bawah/home.hooks.js"></script>
+  <script src="navbar.bawah/home.premium.hooks.js"></script>
+   <script src="navbar.bawah/spin.js"></script>
+  <script src="navbar.bawah/subscribe.js"></script>
+  <script src="navbar.bawah/global.js"></script>
+  <script src="navbar.bawah/news.js"></script>
+ <script src="navbar.bawah/home.news.hooks.js"></script>
+
+  <script src="navbar.bawah/auth.js"></script>
+  <script src="navbar.bawah/refresh.controller.js"></script>
+  <script src="buku/books.js"></script>
+      <script src="buku/playlists.js"></script>
+  <script src="buku/books.premium.lock.js"></script>
+</body>
+</html>

@@ -1,0 +1,869 @@
+/* =========================================
+   BOOK UI - BACKEND DRIVEN
+   Versi final rapi
+========================================= */
+
+/* Wadah tampilan dinamis */
+.book-dynamic-view {
+  display: none;
+  margin-top: 18px;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.book-dynamic-view.active {
+  display: block;
+}
+
+/* Loading & error */
+.book-loading,
+.book-error {
+  border-radius: 18px;
+  padding: 18px 16px;
+  margin-top: 8px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: #ffffff;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.book-error {
+  color: #ffd4d4;
+}
+
+/* =========================================
+   PANEL DAFTAR BUKU
+========================================= */
+
+.book-panel {
+  width: 100%;
+  border-radius: 22px;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(14,20,38,0.98), rgba(8,12,24,0.98));
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.22);
+}
+
+.book-panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.book-panel-head h3 {
+  margin: 0 0 6px;
+  font-size: 20px;
+  line-height: 1.3;
+  color: #ffffff;
+}
+
+.book-panel-head p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(255,255,255,0.72);
+}
+
+.book-back-btn {
+  border: 0;
+  border-radius: 12px;
+  padding: 10px 14px;
+  background: rgba(255,255,255,0.08);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* List buku */
+.book-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.book-list-item {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  background: transparent;
+  color: #ffffff;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.book-list-item:last-child {
+  border-bottom: 0;
+}
+
+.book-list-thumb {
+  width: 78px;
+  height: 104px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgba(255,255,255,0.06);
+  flex-shrink: 0;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.04);
+}
+
+.book-list-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.book-thumb-placeholder {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+}
+
+.book-list-text {
+  min-width: 0;
+  flex: 1;
+}
+
+.book-list-text h4 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  line-height: 1.35;
+  color: #ffffff;
+  word-break: break-word;
+}
+
+.book-list-text p {
+  margin: 0 0 10px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: rgba(255,255,255,0.74);
+  word-break: break-word;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.book-status {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 6px 10px;
+  background: rgba(58,208,255,0.12);
+  color: #bcefff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* =========================================
+   READER UNIVERSAL
+========================================= */
+
+.reader-shell {
+  width: 100%;
+  min-height: 78vh;
+  border-radius: 22px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Toolbar atas */
+.reader-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 14px 10px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.reader-theme-switcher {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.reader-theme-switcher button {
+  border: 0;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Kotak ilustrasi atas */
+.reader-illustration-box {
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+}
+
+.reader-illustration-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.reader-illustration-placeholder {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 20px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* Isi reader */
+.reader-body {
+  padding: 18px 16px 30px;
+  overflow-x: hidden;
+}
+
+.reader-book-title {
+  margin: 0 0 18px;
+  font-size: 24px;
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+.reader-book-description {
+  margin-bottom: 18px;
+  font-size: 15px;
+  line-height: 1.8;
+  color: #6b7280;
+  font-weight: 400;
+}
+
+.reader-paragraphs {
+  overflow-x: hidden;
+}
+
+.reader-paragraphs p {
+  margin: 0 0 16px;
+  font-size: 16px;
+  line-height: 1.9;
+  word-break: break-word;
+  font-weight: 400;
+}
+
+/* Catatan */
+.reader-notes-section {
+  margin-top: 28px;
+  padding-top: 20px;
+}
+
+.reader-notes-section h3 {
+  margin: 0 0 12px;
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+#readerNotesField {
+  width: 100%;
+  min-height: 140px;
+  border-radius: 16px;
+  padding: 14px;
+  resize: vertical;
+  font: inherit;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.reader-notes-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.reader-notes-actions button {
+  border: 0;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* =========================================
+   TEMA PUTIH
+========================================= */
+
+.reader-theme-light {
+  background: #f8f5ef;
+  color: #1b1b1b;
+}
+
+.reader-theme-light .reader-toolbar {
+  background: rgba(248,245,239,0.88);
+}
+
+.reader-theme-light .book-back-btn,
+.reader-theme-light .reader-theme-switcher button,
+.reader-theme-light .reader-notes-actions button {
+  background: #ece6da;
+  color: #181818;
+}
+
+.reader-theme-light .reader-illustration-placeholder,
+.reader-theme-light #readerNotesField {
+  background: #ffffff;
+  color: #181818;
+  border: 1px solid #ded7cb;
+}
+
+.reader-theme-light .reader-notes-section {
+  border-top: 1px solid rgba(0,0,0,0.12);
+}
+
+/* =========================================
+   TEMA ORANYE KLASIK
+========================================= */
+
+.reader-theme-classic {
+  background: #f2dfbd;
+  color: #4e3218;
+}
+
+.reader-theme-classic .reader-toolbar {
+  background: rgba(242,223,189,0.90);
+}
+
+.reader-theme-classic .book-back-btn,
+.reader-theme-classic .reader-theme-switcher button,
+.reader-theme-classic .reader-notes-actions button {
+  background: #c68a47;
+  color: #fff8ef;
+}
+
+.reader-theme-classic .reader-illustration-placeholder,
+.reader-theme-classic #readerNotesField {
+  background: #f8ecd1;
+  color: #4e3218;
+  border: 1px solid #d2ab73;
+}
+
+.reader-theme-classic .reader-notes-section {
+  border-top: 1px solid rgba(78,50,24,0.18);
+}
+
+/* =========================================
+   KUNCI MOBILE - AGAR TIDAK GOYANG SAMPING
+========================================= */
+
+.book-dynamic-view,
+.book-panel,
+.book-list,
+.book-list-item,
+.book-list-text,
+.reader-shell,
+.reader-body,
+.reader-paragraphs,
+#readerNotesField {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+html,
+body {
+  overflow-x: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   RESPONSIVE MOBILE
+========================================= */
+
+@media (max-width: 430px) {
+  .book-panel-head {
+    padding: 14px;
+  }
+
+  .book-panel-head h3 {
+    font-size: 18px;
+  }
+
+  .book-panel-head p {
+    font-size: 13px;
+  }
+
+  .book-list-item {
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .book-list-thumb {
+    width: 72px;
+    height: 98px;
+  }
+
+  .book-list-text h4 {
+    font-size: 17px;
+  }
+
+  .book-list-text p {
+    font-size: 13px;
+  }
+
+  .reader-illustration-box {
+    height: 200px;
+  }
+
+  .reader-full-title {
+    font-size: 21px;
+    line-height: 1.35;
+  }
+
+  .reader-book-content p {
+    font-size: 15px;
+    line-height: 1.9;
+  }
+
+  .reader-book-description {
+    font-size: 14px;
+    line-height: 1.75;
+  }
+}
+
+/* =========================================================
+   FULLSCREEN ROUTE LAYER
+========================================================= */
+
+body.book-route-open {
+  overflow: hidden;
+}
+
+.book-route-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  width: 100%;
+  height: 100vh;
+  background: #f5f7fb;
+  overflow: hidden;
+}
+
+.book-route-layer.active {
+  display: block;
+}
+
+.book-fullscreen-page {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  background: #f5f7fb;
+  overflow: hidden;
+}
+
+.book-fullscreen-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  min-height: calc(64px + var(--safe-top));
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: calc(10px + var(--safe-top)) 14px 10px;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  z-index: 20;
+  box-sizing: border-box;
+}
+
+.book-fullscreen-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #111111;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-right: 4px;
+}
+
+
+.book-fullscreen-body {
+  position: absolute;
+  top: calc(64px + var(--safe-top));
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 18px 16px 28px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.book-back-btn {
+  border: 0;
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: #111827;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  max-width: 42%;
+}
+
+.book-loading-box,
+.book-error-box,
+.book-empty-state {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 18px 16px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  color: #111827;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.book-error-box {
+  color: #b91c1c;
+}
+
+/* =========================================================
+   HALAMAN DAFTAR BUKU
+========================================================= */
+
+.books-page-intro {
+  margin-bottom: 16px;
+}
+
+.books-page-intro h2 {
+  margin: 0 0 6px;
+  font-size: 24px;
+  line-height: 1.3;
+  color: #111111;
+  font-weight: 800;
+}
+
+.books-page-intro p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #4b5563;
+}
+
+.books-list-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.books-list-item {
+  width: 100%;
+  border: 0;
+  border-radius: 18px;
+  background: #ffffff;
+  color: #111111;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.books-list-cover {
+  width: 78px;
+  height: 104px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #eef2f7;
+  flex-shrink: 0;
+}
+
+.books-list-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.books-cover-placeholder {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+}
+
+.books-list-content {
+  min-width: 0;
+  flex: 1;
+}
+
+.books-list-content h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  line-height: 1.35;
+  color: #111111;
+  font-weight: 800;
+  word-break: break-word;
+}
+
+.books-list-content p {
+  margin: 0 0 10px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #4b5563;
+  word-break: break-word;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.books-list-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 6px 10px;
+  background: #e5eefc;
+  color: #1d4ed8;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* =========================================================
+   HALAMAN READER FULLSCREEN
+========================================================= */
+
+.reader-page-view {
+  background: #ffffff;
+}
+
+.reader-scroll-area {
+  position: absolute;
+  top: calc(64px + var(--safe-top));
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.reader-full-body {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 18px 18px 40px;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+.reader-recommendation-box {
+  overflow: visible;
+}
+
+.reader-recommendation-scroll {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 8px;
+  -webkit-overflow-scrolling: touch;
+}
+
+#readerRecommendationTrack {
+  display: flex;
+  gap: 12px;
+  width: max-content;
+  min-width: 100%;
+  transform: none !important;
+  transition: none !important;
+  will-change: auto !important;
+}
+
+.reader-recommendation-item {
+  flex: 0 0 220px;
+  min-width: 220px;
+  max-width: 220px;
+}
+
+.reader-full-title {
+  margin: 0 0 14px;
+  font-size: 24px;
+  line-height: 1.35;
+  font-weight: 800;
+  color: #111827;
+  word-break: break-word;
+}
+
+.reader-book-cover {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 0 18px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #f3f4f6;
+}
+
+.reader-book-cover img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.reader-book-meta {
+  margin-bottom: 20px;
+}
+
+.reader-book-meta span {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 7px 12px;
+  background: #eef2ff;
+  color: #3730a3;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.reader-book-description {
+  margin-bottom: 18px;
+  font-size: 15px;
+  line-height: 1.8;
+  color: #6b7280;
+  font-weight: 400;
+}
+
+.reader-book-content {
+  overflow-x: hidden;
+}
+
+.reader-book-content p {
+  margin: 0 0 18px;
+  font-size: 16px;
+  line-height: 1.95;
+  font-weight: 400;
+  color: #374151;
+  word-break: break-word;
+}
+
+.book-route-layer,
+.book-fullscreen-page,
+.book-fullscreen-body,
+.reader-scroll-area,
+.reader-full-body,
+.reader-book-content,
+.reader-book-content * {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.news-category-scroll {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 10px 0 4px;
+  margin-top: 10px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.news-category-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.news-chip {
+  flex: 0 0 auto;
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: rgba(15, 23, 42, 0.05);
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.news-chip.active {
+  background: rgba(59, 130, 246, 0.16);
+  border-color: rgba(59, 130, 246, 0.30);
+  color: #2563eb;
+  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.05), 0 6px 18px rgba(59, 130, 246, 0.12);
+}
+
+.news-chip:active {
+  transform: scale(0.97);
+}
+.books-list-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.books-list-premium-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(255, 215, 0, 0.12);
+  border: 1px solid rgba(255, 215, 0, 0.28);
+  color: #b45309;
+  font-size: 11px;
+  font-weight: 800;
+}
+@media (max-width: 640px) {
+  .book-fullscreen-header {
+    gap: 10px;
+    padding: calc(8px + var(--safe-top)) 12px 8px;
+  }
+
+  .book-back-btn {
+    padding: 9px 10px;
+    font-size: 12px;
+  }
+
+  .book-fullscreen-title {
+    font-size: 14px;
+  }
+
+  .reader-full-body {
+    padding: 16px 14px 32px;
+  }
+
+  .reader-full-title {
+    font-size: 22px;
+    line-height: 1.32;
+  }
+}
